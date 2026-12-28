@@ -2,9 +2,11 @@
     "name": "volta-coffee-theme",
     "private": true,
     "scripts": {
-        "lint:js": "eslint ."
+        "lint:js": "eslint .",
+        "test": "node --test"
     },
     "devDependencies": {
-        "eslint": "^8.57.1"
+        "eslint": "^8.57.1",
+        "jsdom": "^24.1.3"
     }
 }

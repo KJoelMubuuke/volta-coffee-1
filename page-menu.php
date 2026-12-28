@@ -4,6 +4,7 @@
  *
  * @package Volta_Coffee
  */
+
 get_header();
 
 $menu_data = volta_get_menu_data();
@@ -24,19 +25,22 @@ $menu_data = volta_get_menu_data();
 		<?php if ( ! empty( $menu_data ) ) : ?>
 			<div class="menu-filters" role="tablist" aria-label="<?php esc_attr_e( 'Filter menu by category', 'volta-coffee' ); ?>">
 				<button class="menu-filter is-active" data-filter="all" role="tab" aria-selected="true"><?php esc_html_e( 'All', 'volta-coffee' ); ?></button>
-				<?php foreach ( $menu_data as $cat ) : ?>
-					<button class="menu-filter" data-filter="<?php echo esc_attr( $cat['slug'] ); ?>" role="tab" aria-selected="false"><?php echo esc_html( $cat['name'] ); ?></button>
+				<?php foreach ( $menu_data as $group ) : ?>
+					<button class="menu-filter" data-filter="<?php echo esc_attr( $group['slug'] ); ?>" role="tab" aria-selected="false"><?php echo esc_html( $group['name'] ); ?></button>
 				<?php endforeach; ?>
 			</div>
 			<div class="menu-results" aria-live="polite">
-			<?php foreach ( $menu_data as $cat ) : ?>
-				<div class="menu-category" data-category="<?php echo esc_attr( $cat['slug'] ); ?>">
-					<h2><?php echo esc_html( $cat['name'] ); ?></h2>
+			<?php foreach ( $menu_data as $group ) : ?>
+				<div class="menu-category" data-category="<?php echo esc_attr( $group['slug'] ); ?>">
+					<h2><?php echo esc_html( $group['name'] ); ?></h2>
 					<ul class="menu-list">
-					<?php foreach ( $cat['items'] as $item ) : ?>
+					<?php foreach ( $group['items'] as $item ) : ?>
 						<li class="menu-item">
 							<span class="menu-item-name"><?php echo esc_html( $item['title'] ); ?></span>
-							<?php if ( $item['excerpt'] ) : ?><span class="menu-item-desc"><?php echo esc_html( $item['excerpt'] ); ?></span><?php endif; ?>
+							<?php
+							if ( $item['excerpt'] ) :
+								?>
+								<span class="menu-item-desc"><?php echo esc_html( $item['excerpt'] ); ?></span><?php endif; ?>
 							<span class="menu-item-price"><?php echo esc_html( $item['price'] ); ?></span>
 						</li>
 					<?php endforeach; ?>

@@ -33,7 +33,7 @@
 				btn.focus();
 			} );
 
-			// WCAG 2.1 §4.2.7 — arrow-key navigation within the tab list.
+			// Arrow, Home and End keys move between tabs, as in the ARIA tabs pattern.
 			btn.addEventListener( 'keydown', function ( e ) {
 				var all = Array.prototype.slice.call( filters );
 				var idx = all.indexOf( btn );

@@ -1,5 +1,7 @@
 # Volta Coffee Theme
 
+[![CI](https://github.com/KJoelMubuuke/volta-coffee-1/actions/workflows/ci.yml/badge.svg)](https://github.com/KJoelMubuuke/volta-coffee-1/actions/workflows/ci.yml)
+
 Custom WordPress theme for Volta Coffee — a single-location craft coffee shop. Built from scratch to demonstrate WordPress development skills for a professional portfolio.
 
 ## Requirements
@@ -7,7 +9,7 @@ Custom WordPress theme for Volta Coffee — a single-location craft coffee shop.
 - WordPress 6.0+
 - PHP 8.0+
 - WooCommerce 8.0+ (for shop & ordering pages)
-- [Volta Loyalty Points](../plugins/volta-loyalty-points) plugin (for the Rewards widget)
+- [Volta Loyalty Points](https://github.com/KJoelMubuuke/volta-loyalty-points) plugin (for the Rewards widget)
 
 ## Features
 
@@ -19,8 +21,8 @@ Custom WordPress theme for Volta Coffee — a single-location craft coffee shop.
 | WooCommerce full integration | Theme support, template hooks, sidebar removal |
 | Schema.org JSON-LD (`CafeOrCoffeeShop`) | SEO, structured data |
 | Dynamic per-page `<meta name="description">` | SEO best practice |
-| Accessible skip link, ARIA landmark roles | WCAG 2.1 AA compliance |
-| Menu filter tab list with arrow-key navigation | WCAG 2.1 §4.2.7 keyboard interaction |
+| Accessible skip link, ARIA landmark roles | Accessible page structure |
+| Menu filter tab list with arrow-key navigation | ARIA tabs pattern, keyboard interaction |
 | `prefers-reduced-motion` CSS block | Motion accessibility |
 | `:focus-visible` high-contrast outlines | Keyboard-user accessibility |
 | Responsive layout (CSS Grid + media queries) | Cross-device compatibility |
@@ -33,21 +35,14 @@ Custom WordPress theme for Volta Coffee — a single-location craft coffee shop.
 
 ## Architecture
 
-```
-volta-coffee-theme/
-├── style.css           # Theme header + all styles (design tokens → components)
-├── functions.php       # Theme setup, enqueue, CPTs, WooCommerce support, SEO hooks
-├── header.php          # DOCTYPE, <head>, site header, skip link
-├── footer.php          # Site footer, wp_footer()
-├── front-page.php      # Homepage: hero, story, hours & location
-├── page-menu.php       # Template for the cafe menu page (CPT-driven, single cached query)
-├── page.php            # Generic page template
-├── index.php           # Fallback: blog index, search results, archives, 404s
-├── app.js              # Menu filter tabs (ARIA-compliant) + scroll animations
-├── inc/
-│   └── menu.php        # menu_item CPT, menu_category taxonomy, price meta box, volta_get_menu_data()
-└── images/             # Static theme images (hero, about, menu, footer)
-```
+| Path | Responsibility |
+|---|---|
+| `src/` | The menu's rules (prices and grouping). No WordPress code, so they are tested alone. |
+| `inc/` | WordPress hooks, one file per subject: setup, assets, SEO, origins, WooCommerce, menu |
+| `*.php` | Templates |
+| `app.js` | Menu filter tabs and scroll animation |
+| `style.css` | Theme header and all styles |
+| `functions.php` | Loads the parts above |
 
 ### Custom Post Types
 
@@ -69,13 +64,14 @@ WordPress falls back to `index.php` for anything without a dedicated template �
 
 - All styles in a single `style.css` (no extra HTTP requests)
 - JS loaded in footer with `true` as the last `wp_enqueue_script` argument
+- Images are at most 1920 px wide (1.4 MB for all five, down from 12 MB)
 - Images include `loading="lazy"` where above-the-fold is not critical
 - Google Fonts uses `font-display=swap` and is preceded by `preconnect` hints
 - Menu page data is fetched once per cache window instead of once per category per request
 
 ### Accessibility
 
-Meets WCAG 2.1 Level AA for all theme-controlled content:
+Built with WCAG 2.1 Level AA as the target. It has not been formally audited.
 - Skip-to-content link (visible on focus)
 - Semantic HTML5 landmarks (`<header>`, `<main>`, `<footer>`, `<nav>`, `<address>`)
 - ARIA roles + labels on nav and interactive widgets
@@ -85,7 +81,7 @@ Meets WCAG 2.1 Level AA for all theme-controlled content:
 
 ## Installation
 
-1. Copy `volta-coffee-theme/` into `wp-content/themes/`.
+1. Copy this folder into `wp-content/themes/`.
 2. Activate the theme in **Appearance → Themes**.
 3. Install and activate WooCommerce.
 4. Install and activate the Volta Loyalty Points plugin.
@@ -102,3 +98,12 @@ cd "Local Sites/volta-coffee/app/public"
 ```
 
 No build step required — the theme uses vanilla JS and plain CSS.
+
+## Tests
+
+```bash
+composer install && composer test && composer lint
+npm install && npm test && npm run lint:js
+```
+
+The tests cover the menu's price and grouping rules, and the filter tabs with mouse and keyboard. CI runs all of them.
