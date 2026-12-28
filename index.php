@@ -4,6 +4,7 @@
  *
  * @package Volta_Coffee
  */
+
 get_header();
 
 if ( is_search() ) {
@@ -58,7 +59,15 @@ if ( is_search() ) {
 						<article id="post-<?php the_ID(); ?>" <?php post_class( 'post-card' ); ?>>
 							<?php if ( has_post_thumbnail() ) : ?>
 								<a class="post-card-thumb" href="<?php the_permalink(); ?>">
-									<?php the_post_thumbnail( 'medium_large', array( 'loading' => 'lazy', 'alt' => the_title_attribute( array( 'echo' => false ) ) ) ); ?>
+									<?php
+									the_post_thumbnail(
+										'medium_large',
+										array(
+											'loading' => 'lazy',
+											'alt'     => the_title_attribute( array( 'echo' => false ) ),
+										)
+									);
+									?>
 								</a>
 							<?php endif; ?>
 							<div class="post-card-body">
